@@ -1,0 +1,104 @@
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Article",
+      "@id": "https://jc-leon.com/writing.html#refusal",
+      "url": "https://jc-leon.com/writing.html#refusal",
+      "headline": "Refusal Is Not a Bound",
+      "author": {
+        "@type": "Person",
+        "@id": "https://jc-leon.com/#person",
+        "name": "Juan Carlos León Villarreal",
+        "url": "https://jc-leon.com/"
+      },
+      "inLanguage": "en",
+      "genre": "Short note",
+      "creativeWorkStatus": "Published",
+      "datePublished": "2026-12-23",
+      "version": "1",
+      "abstract": "A booking queued before revocation tests whether a service checks an agent’s authority at execution.",
+      "isAccessibleForFree": true,
+      "mentions": {
+        "@id": "https://jc-leon.com/demo.html#app",
+        "url": "https://jc-leon.com/demo.html"
+      }
+    },
+    {
+      "@type": "Article",
+      "@id": "https://jc-leon.com/writing.html#effect",
+      "url": "https://jc-leon.com/writing.html#effect",
+      "headline": "From Legal Effect to Operative Effect",
+      "author": {
+        "@type": "Person",
+        "@id": "https://jc-leon.com/#person",
+        "name": "Juan Carlos León Villarreal",
+        "url": "https://jc-leon.com/"
+      },
+      "inLanguage": "en",
+      "genre": "Short note",
+      "creativeWorkStatus": "Published",
+      "datePublished": "2026-12-23",
+      "version": "1",
+      "abstract": "A bank account freeze illustrates the gap between a court order taking effect and a customer regaining access.",
+      "isAccessibleForFree": true
+    },
+    {
+      "@type": "Article",
+      "@id": "https://jc-leon.com/writing.html#act",
+      "url": "https://jc-leon.com/writing.html#act",
+      "headline": "The Act Is the Interface",
+      "author": {
+        "@type": "Person",
+        "@id": "https://jc-leon.com/#person",
+        "name": "Juan Carlos León Villarreal",
+        "url": "https://jc-leon.com/"
+      },
+      "inLanguage": "en",
+      "genre": "Short note",
+      "creativeWorkStatus": "Published",
+      "datePublished": "2026-12-23",
+      "version": "1",
+      "abstract": "What a payment service needs to know about a licensing decision, subsequent changes and conflicting records.",
+      "isAccessibleForFree": true
+    },
+    {
+      "@type": "Article",
+      "@id": "https://jc-leon.com/writing.html#law",
+      "url": "https://jc-leon.com/writing.html#law",
+      "headline": "Law Is Technology",
+      "author": {
+        "@type": "Person",
+        "@id": "https://jc-leon.com/#person",
+        "name": "Juan Carlos León Villarreal",
+        "url": "https://jc-leon.com/"
+      },
+      "inLanguage": "en",
+      "genre": "Short note",
+      "creativeWorkStatus": "Published",
+      "datePublished": "2026-12-23",
+      "version": "1",
+      "abstract": "The corporation and the Mexican amparo illustrate how legal inventions change what people can do.",
+      "isAccessibleForFree": true
+    },
+    {
+      "@type": "Article",
+      "@id": "https://jc-leon.com/writing.html#personhood",
+      "url": "https://jc-leon.com/writing.html#personhood",
+      "headline": "Does an AI Agent Need Legal Personhood?",
+      "author": {
+        "@type": "Person",
+        "@id": "https://jc-leon.com/#person",
+        "name": "Juan Carlos León Villarreal",
+        "url": "https://jc-leon.com/"
+      },
+      "inLanguage": "en",
+      "genre": "Short note",
+      "creativeWorkStatus": "Published",
+      "datePublished": "2026-12-23",
+      "version": "1",
+      "abstract": "A disputed purchase raises questions of delegation, attribution and recovery that legal personality alone cannot settle.",
+      "isAccessibleForFree": true
+    }
+  ]
+}
