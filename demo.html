@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>A Power of Attorney for Machines · Juan Carlos León Villarreal</title>
+<meta name="description" content="Test a fictional travel mandate and inspect each decision.">
+<link rel="canonical" href="https://jc-leon.com/demo.html">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://jc-leon.com/demo.html">
+<meta property="og:title" content="A Power of Attorney for Machines · Juan Carlos León Villarreal">
+<meta property="og:description" content="Test a fictional travel mandate and inspect each decision.">
+<meta property="og:image" content="https://jc-leon.com/preview.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Tangled lines settling into parallel order, with the words Law is technology.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#EFF1F0">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,300..500;1,6..72,300..500&amp;display=swap">
+<link rel="stylesheet" href="/site.css">
+</head>
+<body>
+<header class="name"><a href="/">Juan Carlos León Villarreal</a><nav><a href="/writing.html">Writing</a><a href="/demo.html">Demo</a><a href="/cv.html">CV</a></nav></header>
+<main class="read">
+<h1>A Power of Attorney for Machines</h1>
+<p>You ask an agent to book a flight. It proposes a purchase. A separate check decides whether the purchase can proceed under your instructions.</p>
+<p class="sub">Simulation only. No bookings, legal instruments or payments are created. All checks run in this tab. A real service would have to enforce the rules independently and establish legal authority.</p>
+<form id="test">
+<fieldset><legend>1. Set the delegation</legend>
+<label>Maximum per purchase (USD)<input id="limit" type="number" min="0" max="99999999" step=".01" required value="1000"></label>
+<label>Airfare to<select id="city"><option>Madrid</option><option>Mexico City</option><option>London</option></select></label>
+<label>Valid through (inclusive)<input id="end" type="date" required value="2026-12-31"></label>
+<label>Authority record<select id="state"><option>Active</option><option>Revoked</option><option>Unavailable</option></select></label>
+</fieldset>
+<fieldset><legend>2. Test a proposal</legend>
+<label>Price (USD)<input id="price" type="number" min=".01" step=".01" max="99999999" required value="750"></label>
+<label>Destination<select id="dest"><option>Madrid</option><option>Mexico City</option><option>London</option></select></label>
+<label>Purchase<select id="kind"><option>Airfare</option><option>Hotel</option></select></label>
+<label>Purchase date (UTC)<input id="date" type="date" required value="2026-12-15"></label>
+</fieldset>
+<button>Check proposal</button> <button type="button" id="revoke">Revoke and check</button> <button type="reset">Reset</button>
+</form>
+<noscript>Enable JavaScript to test a purchase.</noscript>
+<section aria-live="polite" id="out"></section>
+<details><summary>Decision history</summary><ol id="log"></ol></details>
+<p class="sub">Try revoking authority after a successful check. Then switch the record to unavailable. Both stop the purchase, for different reasons. Reset clears the history.</p>
+<a href="/writing.html#refusal">Read Refusal Is Not a Bound</a></main>
+<script>
+const get = id => document.getElementById(id)
+const form = get('test')
+function check(){
+  if(!form.reportValidity()) return
+  const [limit,city,end,state,price,dest,kind,date] =
+    ['limit','city','end','state','price','dest','kind','date'].map(id=>get(id).value)
+  const failed = []
+  if(kind !== 'Airfare') failed.push('Only airfare is permitted.')
+  if(city !== dest) failed.push('Destination outside mandate.')
+  if(Number(price)>Number(limit)) failed.push('Price exceeds limit.')
+  if(get('date').valueAsNumber>get('end').valueAsNumber) failed.push('Delegation expired.')
+  let result = 'Authorized', reason = 'All four conditions met.'
+  if(state==='Unavailable'){
+    result='Indeterminate'
+    reason='Purchase paused. Authority cannot be verified.'
+  } else if(state==='Revoked'){
+    result='Denied'
+    reason='The principal revoked authority.'
+  } else if(failed.length){
+    result='Denied'
+    reason=failed.join(' ')
+  }
+  get('out').textContent=result+' — '+reason
+  const line=document.createElement('li')
+  line.textContent=date+' · '+kind+' · '+dest+' · $'+price+' / '+state+' · Airfare to '+city+' up to $'+limit+' through '+end+' / '+get('out').textContent
+  get('log').prepend(line)
+}
+form.onsubmit=e=>{e.preventDefault();check()}
+form.oninput=()=>{get('out').textContent='Proposal or delegation changed. Check again.'}
+get('revoke').onclick=()=>{get('state').value='Revoked';get('out').textContent='Authority revoked.';check()}
+form.onreset=()=>{get('log').replaceChildren();get('out').textContent=''}
+check()
+</script>
+</body>
+</html>
