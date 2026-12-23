@@ -1,0 +1,31 @@
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebApplication",
+      "@id": "https://jc-leon.com/demo.html#app",
+      "url": "https://jc-leon.com/demo.html",
+      "name": "A Power of Attorney for Machines",
+      "author": {
+        "@type": "Person",
+        "@id": "https://jc-leon.com/#person",
+        "name": "Juan Carlos León Villarreal",
+        "url": "https://jc-leon.com/"
+      },
+      "inLanguage": "en",
+      "applicationCategory": "EducationalApplication",
+      "browserRequirements": "JavaScript",
+      "operatingSystem": "Any",
+      "description": "A browser simulation of a revocable travel mandate. It creates no bookings, payments or legal instruments.",
+      "featureList": [
+        "Only airfare to the selected destination qualifies.",
+        "The USD ceiling applies per purchase. The ceiling and last valid UTC day are inclusive.",
+        "Revocation denies the proposal. An unavailable record produces an indeterminate result and pauses the purchase.",
+        "Checks run locally against simulated inputs. No external authority is verified."
+      ],
+      "isBasedOn": {
+        "@id": "https://jc-leon.com/writing.html#refusal"
+      }
+    }
+  ]
+}

@@ -1,0 +1,45 @@
+<?xml version='1.0' encoding='utf-8'?>
+<rss xmlns:atom="http://www.w3.org/2005/Atom" version="2.0">
+  <channel>
+    <title>Juan Carlos León Villarreal — Writing</title>
+    <link>https://jc-leon.com/writing.html</link>
+    <description>Short notes on law, software and delegated authority.</description>
+    <language>en</language>
+    <atom:link href="https://jc-leon.com/feed.xml" rel="self" type="application/rss+xml" />
+    <item>
+      <title>Refusal Is Not a Bound</title>
+      <link>https://jc-leon.com/writing.html#refusal</link>
+      <guid isPermaLink="true">https://jc-leon.com/writing.html#refusal</guid>
+      <description>A booking queued before revocation tests whether a service checks an agent’s authority at execution.</description>
+      <pubDate>Wed, 23 Dec 2026 00:00:00 GMT</pubDate>
+    </item>
+    <item>
+      <title>From Legal Effect to Operative Effect</title>
+      <link>https://jc-leon.com/writing.html#effect</link>
+      <guid isPermaLink="true">https://jc-leon.com/writing.html#effect</guid>
+      <description>A bank account freeze illustrates the gap between a court order taking effect and a customer regaining access.</description>
+      <pubDate>Wed, 23 Dec 2026 00:00:00 GMT</pubDate>
+    </item>
+    <item>
+      <title>The Act Is the Interface</title>
+      <link>https://jc-leon.com/writing.html#act</link>
+      <guid isPermaLink="true">https://jc-leon.com/writing.html#act</guid>
+      <description>What a payment service needs to know about a licensing decision, subsequent changes and conflicting records.</description>
+      <pubDate>Wed, 23 Dec 2026 00:00:00 GMT</pubDate>
+    </item>
+    <item>
+      <title>Law Is Technology</title>
+      <link>https://jc-leon.com/writing.html#law</link>
+      <guid isPermaLink="true">https://jc-leon.com/writing.html#law</guid>
+      <description>The corporation and the Mexican amparo illustrate how legal inventions change what people can do.</description>
+      <pubDate>Wed, 23 Dec 2026 00:00:00 GMT</pubDate>
+    </item>
+    <item>
+      <title>Does an AI Agent Need Legal Personhood?</title>
+      <link>https://jc-leon.com/writing.html#personhood</link>
+      <guid isPermaLink="true">https://jc-leon.com/writing.html#personhood</guid>
+      <description>A disputed purchase raises questions of delegation, attribution and recovery that legal personality alone cannot settle.</description>
+      <pubDate>Wed, 23 Dec 2026 00:00:00 GMT</pubDate>
+    </item>
+  </channel>
+</rss>
