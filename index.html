@@ -4,12 +4,12 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Juan Carlos León Villarreal</title>
-<meta name="description" content="I’m a lawyer who writes software. I study how legal decisions take effect and how to limit the authority of AI agents.">
+<meta name="description" content="I study how AI agents understand their authority, how systems enforce its limits and how people can challenge mistakes.">
 <link rel="canonical" href="https://jc-leon.com/">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://jc-leon.com/">
 <meta property="og:title" content="Juan Carlos León Villarreal">
-<meta property="og:description" content="I’m a lawyer who writes software. I study how legal decisions take effect and how to limit the authority of AI agents.">
+<meta property="og:description" content="I study how AI agents understand their authority, how systems enforce its limits and how people can challenge mistakes.">
 <meta property="og:image" content="https://jc-leon.com/preview.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
@@ -54,7 +54,8 @@
       "https://www.linkedin.com/in/jcleonvil",
       "https://github.com/jcleonv"
     ]
-  }
+  },
+  "description": "I study how AI agents understand their authority, how systems enforce its limits and how people can challenge mistakes."
 }
 </script>
 <!-- metadata:end -->
@@ -103,7 +104,7 @@
 </svg>
 <main><section class="row intro">
 <h1>Law is technology.</h1>
-<p>The contract, the corporation and the <i>amparo</i> were all inventions. Each changed what people could do, individually or together.<br><br>I’m a lawyer who writes software. I spent six years litigating constitutional and administrative cases in Mexico before studying technology law at Georgetown. Today I build systems that act on legal rules and study what happens when we give machines authority to act on our behalf.<a class="links" href="/writing.html#law">On law as technology</a></p>
+<p>The contract, the corporation and the <i>amparo</i> were all <a href="/writing.html#law">inventions</a>. Each changed what people could do, individually or together.<br><br>I’m a lawyer who writes software. I spent six years litigating constitutional and administrative cases in Mexico before studying technology law at Georgetown.<br><br>I want to build AI systems that understand the limits of their authority, stay within them when their reasoning fails, and answer to the people whose lives they affect.<a class="links" href="#research">My research ↓</a></p>
 </section>
 <div class="questions"><section class="row">
 <h2>What happens when a government ignores a ruling?</h2>
@@ -121,9 +122,16 @@
 <h2>When does a legal decision actually change the world?</h2>
 <p>A judge lifts an injunction on Friday. On Monday the bank still blocks the transfer. I’m writing about how changes in rights, duties and powers become changes in what people and machines can actually do.<a class="links" href="/writing.html#effect">From Legal Effect to Operative Effect</a></p>
 </section>
-<section class="row">
-<h2>What keeps an AI agent inside its authority?</h2>
-<p>A model that declines to do something has told you it won’t, not that it can’t. Could you give an agent a power of attorney that software can enforce, you can revoke and a third party can verify?<a class="links" href="/writing.html#refusal">Refusal Is Not a Bound</a><a class="links" href="/demo.html">Try A Power of Attorney for Machines ↗</a></p>
+<section class="row" id="research" aria-labelledby="research-title">
+<div><span class="sub">Research</span>
+<h2 id="research-title">What keeps an AI agent within its authority?</h2></div>
+<div>
+<p>My starting point is that the <a href="/writing.html#act">individual legal act</a> can be a unit of automation. A person grants a power of attorney. Later, she revokes it. How does the system acting on her behalf learn that its authority has changed?</p>
+<p>I’m interested in training and evaluating models to recognize when they’ve lost permission to act. I also want to know what happens when they get it wrong. If the agent still tries to buy a ticket, the booking service should check the current mandate independently before issuing it.</p>
+<p>The same safeguard can block a purchase she authorized. How does she find out why, and who can correct the mistake in time?</p>
+<a class="links" href="/writing.html#refusal">Refusal Is Not a Bound</a>
+<a class="links" href="/demo.html">Try A Power of Attorney for Machines ↗</a>
+</div>
 </section></div></main>
 <footer class="row"><p><a href="mailto:hello@jc-leon.com">hello@jc-leon.com</a><br><a href="https://www.linkedin.com/in/jcleonvil">LinkedIn</a> · <a href="https://github.com/jcleonv">GitHub</a><br><a class="sub" href="/person.json">Profile (JSON)</a></p>
 <p>I live in Washington, D.C. I play competitive amateur golf and built <a href="https://nuestrasrecetas.club">Nuestras Recetas</a> to keep my family’s recipes in one place.</p></footer>

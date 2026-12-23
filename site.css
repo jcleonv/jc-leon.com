@@ -13,7 +13,7 @@ a:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
 main,footer{padding:0 var(--edge)}
 .row{display:flex;flex-wrap:wrap;gap:16px 72px}
 .row>*{flex:1 1 320px;max-width:480px}
-.intro{align-items:end;gap:28px 72px;margin-bottom:clamp(88px,10vw,136px)}
+.intro{align-items:start;gap:28px 72px;margin-bottom:clamp(88px,10vw,136px)}
 h1{font-size:clamp(46px,5.6vw,74px);line-height:1;font-weight:300;letter-spacing:-.03em}
 h2{font-size:clamp(25px,2.35vw,31px);line-height:1.24;letter-spacing:-.012em;text-wrap:balance}
 .questions{display:grid;gap:clamp(56px,6vw,80px)}
@@ -41,3 +41,7 @@ button:first-of-type,button:hover{background:var(--accent);color:white}
 #out:not(:empty){padding:18px;background:#dee7e3;border-left:3px solid var(--accent);margin:24px 0}
 summary{cursor:pointer}
 li{margin-bottom:12px}
+
+#research{scroll-margin-top:32px}
+#research h2{margin-top:10px}
+#research p+p{margin-top:1em}

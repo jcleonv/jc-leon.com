@@ -21,9 +21,9 @@ WRITING = BASE + "writing.html"
 FEED = BASE + "feed.xml"
 DEMO = BASE + "demo.html"
 NOTES = {
-    "refusal": ("2026-12-23", "1", "A booking queued before revocation tests whether a service checks an agent’s authority at execution."),
+    "refusal": ("2026-12-23", "2", "Testing whether a model recognizes revocation, whether a booking service enforces it and how a traveler can correct a mistaken denial."),
     "effect": ("2026-12-23", "1", "A bank account freeze illustrates the gap between a court order taking effect and a customer regaining access."),
-    "act": ("2026-12-23", "1", "What a payment service needs to know about a licensing decision, subsequent changes and conflicting records."),
+    "act": ("2026-12-23", "2", "How a licensing decision can serve as a unit of automation and what a payment service must still establish."),
     "law": ("2026-12-23", "1", "The corporation and the Mexican amparo illustrate how legal inventions change what people can do."),
     "personhood": ("2026-12-23", "1", "A disputed purchase raises questions of delegation, attribution and recovery that legal personality alone cannot settle."),
 }
@@ -121,6 +121,7 @@ for file, source in pages.items():
     elif file == "demo.html":
         page.update({"@type": "WebPage", "mainEntity": experiment})
         dataset = "experiments.json"
+    page["description"] = doc.xpath('//meta[@name="description"]/@content')[0]
     payload = encode(page).replace("<", r"\u003c")
     block = f"""<!-- metadata:start -->
 <link rel="alternate" type="application/rss+xml" title="{NAME} — Writing" href="/feed.xml">

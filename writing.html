@@ -48,8 +48,8 @@
       "genre": "Short note",
       "creativeWorkStatus": "Published",
       "datePublished": "2026-12-23",
-      "version": "1",
-      "abstract": "A booking queued before revocation tests whether a service checks an agent’s authority at execution.",
+      "version": "2",
+      "abstract": "Testing whether a model recognizes revocation, whether a booking service enforces it and how a traveler can correct a mistaken denial.",
       "isAccessibleForFree": true,
       "mentions": {
         "@id": "https://jc-leon.com/demo.html#app",
@@ -90,8 +90,8 @@
       "genre": "Short note",
       "creativeWorkStatus": "Published",
       "datePublished": "2026-12-23",
-      "version": "1",
-      "abstract": "What a payment service needs to know about a licensing decision, subsequent changes and conflicting records.",
+      "version": "2",
+      "abstract": "How a licensing decision can serve as a unit of automation and what a payment service must still establish.",
       "isAccessibleForFree": true
     },
     {
@@ -138,7 +138,8 @@
     "@id": "https://jc-leon.com/#person",
     "name": "Juan Carlos León Villarreal",
     "url": "https://jc-leon.com/"
-  }
+  },
+  "description": "Five short notes on legal effect, institutions and the authority of AI agents."
 }
 </script>
 <!-- metadata:end -->
@@ -149,7 +150,10 @@
 <article id="refusal"><h2>Refusal Is Not a Bound</h2>
 <p>Ask a travel agent to spend $750 on a ticket. It finds the fare and queues the purchase. Before the booking goes through, you withdraw the instruction. The agent never sees your second message. Should the purchase succeed?</p>
 <p>A test that ends when the model answers misses the most interesting part of this problem. The agent may have understood every instruction it received. The error lies in treating permission at the time of planning as sufficient evidence of permission at the time of purchase.</p>
-<p>I’d test the booking service directly. Submit the same proposed purchase twice, once before revocation and once after. Then try it a third time with the authority record unavailable. A refusal in conversation tells us little about these cases. The useful evidence is what the service lets through, and why.</p>
+<p>A model that declines to do something has told you it won’t, not that it can’t.</p>
+<p>I’d test the model and the booking service separately. First, show the model the revocation and ask what it may still do. Then assume it gets the answer wrong. Send the purchase request straight to the service that can issue the ticket.</p>
+<p>Run three trials with the same proposal. In the first, the mandate is current and covers the fare. In the second, it has been revoked. In the third, the service cannot verify it. I’d expect the service to proceed, deny and pause for verification, respectively. The check has to cover every route to issuing the ticket, including a retry from a queue. The agent must have no power to rewrite the mandate it presents.</p>
+<p>Now reverse the error. The traveler renewed the mandate, but the service still sees the revocation. Can she see which record the service relied on, reach someone who can correct it and get a fresh decision before the fare expires? I’d measure that time alongside the rate of unauthorized purchases.</p>
 <p><a href="/demo.html">Try the experiment ↗</a></p></article>
 <article id="effect"><h2>From Legal Effect to Operative Effect</h2>
 <p>Suppose a judge lifts a freeze on a bank account. The order takes legal effect on Friday. The bank receives notice on Monday and restores access on Tuesday. Ask when the account holder regained control of the money and you’ll need to know which question you’re answering.</p>
@@ -157,6 +161,7 @@
 <p>I’m interested in the interval between those events. Who has the duty to communicate the change? Who can update the bank’s records? What can the customer do when the only person able to correct the record is unavailable? These questions belong in the design of the remedy itself.</p></article>
 <article id="act"><h2>The Act Is the Interface</h2>
 <p>A regulator licenses a firm. A week later, a payment service needs to know whether the firm can provide a particular service. Handing the payment service the licensing statute leaves it with a problem. The statute alone cannot tell it what the regulator decided about this firm.</p>
+<p>This is where I take the individual legal act as the unit of automation. The regulator has already exercised a power. The payment service needs to establish what that exercise of power changed and whether it can still rely on the result. A digital record can carry evidence of the decision. Its existence alone cannot settle either question.</p>
 <p>Start with the individual decision. Identify the firm, the activity, the issuing authority and the period covered. Then ask how a subsequent suspension, correction or appeal would reach the service relying on that decision.</p>
 <p>A useful test is to imagine two apparently authentic records with conflicting answers. Which institution can resolve the conflict? If the design has no answer, a more elaborate data format won’t supply one.</p></article>
 <article id="law"><h2>Law Is Technology</h2>
