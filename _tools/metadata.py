@@ -29,6 +29,7 @@ NOTES = {
 }
 person = {
     "@type": "Person", "@id": BASE + "#person", "name": NAME, "url": BASE,
+    "alternateName": ["Juan Carlos Leon Villarreal", "Juan Carlos León"],
     "givenName": "Juan Carlos", "familyName": "León Villarreal",
     "jobTitle": "Chief Legal Technologist",
     "worksFor": {"@type": "Organization", "name": "Bluprynt", "url": "https://bluprynt.com/"},
@@ -108,9 +109,23 @@ for file, data in [("person.json", person), ("research.json", {"@graph": notes})
                    ("experiments.json", {"@graph": [experiment]})]:
     outputs[file] = encode(data)
 
+site = {"@type": "WebSite", "@id": BASE + "#website", "url": BASE,
+        "name": NAME, "publisher": author}
+languages = {"en": BASE, "es": BASE + "es.html", "x-default": BASE}
+sitemap = ET.Element("urlset", xmlns="http://www.sitemaps.org/schemas/sitemap/0.9")
 for file, source in pages.items():
     doc = html.fromstring(source)
     url = doc.xpath('//link[@rel="canonical"]/@href')[0]
+    expected = BASE if file == "index.html" else BASE + file
+    if url != expected:
+        sys.exit(f"Incorrect canonical URL for {file}")
+    ET.SubElement(ET.SubElement(sitemap, "url"), "loc").text = url
+    alternates = ""
+    if file in ("index.html", "es.html"):
+        alternates = "".join(
+            f'<link rel="alternate" hreflang="{lang}" href="{href}">\n'
+            for lang, href in languages.items()
+        )
     page = {"@type": "ProfilePage", "@id": url + "#page", "url": url,
             "name": doc.findtext("head/title"), "inLanguage": doc.get("lang"),
             "mainEntity": person}
@@ -121,16 +136,23 @@ for file, source in pages.items():
     elif file == "demo.html":
         page.update({"@type": "WebPage", "mainEntity": experiment})
         dataset = "experiments.json"
+    page["isPartOf"] = site if file == "index.html" else {"@id": site["@id"]}
     page["description"] = doc.xpath('//meta[@name="description"]/@content')[0]
     payload = encode(page).replace("<", r"\u003c")
     block = f"""<!-- metadata:start -->
-<link rel="alternate" type="application/rss+xml" title="{NAME} — Writing" href="/feed.xml">
+<meta name="author" content="{NAME}">
+<meta property="og:site_name" content="{NAME}">
+{alternates}<link rel="alternate" type="application/rss+xml" title="{NAME} — Writing" href="/feed.xml">
 <link rel="describedby" type="application/json" href="/{dataset}">
 <script type="application/ld+json">
 {payload}</script>
 <!-- metadata:end -->"""
     source = re.sub(r"<!-- metadata:start -->.*?<!-- metadata:end -->\n", "", source, flags=re.S)
     outputs[file] = source.replace("</head>", block + "\n</head>")
+
+ET.indent(sitemap)
+outputs["sitemap.xml"] = ET.tostring(sitemap, encoding="utf-8", xml_declaration=True).decode() + "\n"
+outputs["robots.txt"] = f"User-agent: *\nAllow: /\n\nSitemap: {BASE}sitemap.xml\n"
 
 stale = []
 for file, content in outputs.items():

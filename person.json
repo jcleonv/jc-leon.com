@@ -4,6 +4,10 @@
   "@id": "https://jc-leon.com/#person",
   "name": "Juan Carlos León Villarreal",
   "url": "https://jc-leon.com/",
+  "alternateName": [
+    "Juan Carlos Leon Villarreal",
+    "Juan Carlos León"
+  ],
   "givenName": "Juan Carlos",
   "familyName": "León Villarreal",
   "jobTitle": "Chief Legal Technologist",
