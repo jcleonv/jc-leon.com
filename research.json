@@ -16,8 +16,8 @@
       "genre": "Short note",
       "creativeWorkStatus": "Published",
       "datePublished": "2026-12-23",
-      "version": "1",
-      "abstract": "A booking queued before revocation tests whether a service checks an agent’s authority at execution.",
+      "version": "2",
+      "abstract": "Testing whether a model recognizes revocation, whether a booking service enforces it and how a traveler can correct a mistaken denial.",
       "isAccessibleForFree": true,
       "mentions": {
         "@id": "https://jc-leon.com/demo.html#app",
@@ -58,8 +58,8 @@
       "genre": "Short note",
       "creativeWorkStatus": "Published",
       "datePublished": "2026-12-23",
-      "version": "1",
-      "abstract": "What a payment service needs to know about a licensing decision, subsequent changes and conflicting records.",
+      "version": "2",
+      "abstract": "How a licensing decision can serve as a unit of automation and what a payment service must still establish.",
       "isAccessibleForFree": true
     },
     {
